@@ -1,7 +1,7 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/dark/header.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/light/header.svg">
-  <img src="./assets/dark/header.svg" width="100%" alt="Rachit Kaushik | Independent Developer">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/dark/header.gif">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/light/header.gif">
+  <img src="./assets/dark/header.gif" width="100%" alt="Rachit Kaushik | Independent Developer">
 </picture>
 
 <p align="left">
