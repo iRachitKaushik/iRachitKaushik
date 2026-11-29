@@ -15,37 +15,31 @@
 
 ## `~/about`
 
-Independent developer focused on software engineering and artificial intelligence. Building practical applications while developing a deeper understanding of intelligent systems.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/dark/about.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/light/about.svg">
+  <img src="./assets/dark/about.svg" width="840" alt="Independent developer focused on software engineering and artificial intelligence. Building practical applications while learning about intelligent systems.">
+</picture>
 
----
 
 ## `~/projects`
 
-```text
-❯ ls -la ~/projects
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/dark/projects.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/light/projects.svg">
+  <img src="./assets/dark/projects.svg" width="840" alt="SpendWise: personal finance and expense analytics. Portfolio: personal engineering website.">
+</picture>
 
-| Project | Description | Status |
-|---|---|---|
-| [SpendWise](https://github.com/iRachitKaushik/SpendWise) | Personal finance and expense analytics | `live` |
-| [Portfolio](https://rachitkaushik.engineer) | Personal engineering website | `live` |
+[`[ SpendWise source ]`](https://github.com/iRachitKaushik/SpendWise) [`[ Live demo ]`](https://spend-wise-theta-eosin.vercel.app) [`[ Portfolio ]`](https://rachitkaushik.engineer)
 
-[Explore SpendWise ↗](https://spend-wise-theta-eosin.vercel.app)
-
----
 
 ## `~/stack`
 
-```text
-❯ neofetch
-
-OS          macOS
-Shell       Zsh
-Languages   Python, C++
-Web         Next.js, TypeScript
-Database    SQL, MySQL
-VCS         Git, GitHub
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/dark/stack.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/light/stack.svg">
+  <img src="./assets/dark/stack.svg" width="840" alt="macOS, Zsh, Python, C++, Next.js, TypeScript, SQL, MySQL, Git and GitHub.">
+</picture>
 
 <p>
   <img src="./assets/icons/python.svg" width="42" alt="Python">
@@ -59,23 +53,15 @@ VCS         Git, GitHub
   <img src="./assets/icons/macos.svg" width="42" alt="macOS">
 </p>
 
----
 
 ## `~/learning`
 
-```text
-❯ tree ~/learning
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/dark/learning.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/light/learning.svg">
+  <img src="./assets/dark/learning.svg" width="840" alt="Learning artificial intelligence, machine learning, deep learning, software engineering, algorithms and mathematics.">
+</picture>
 
-learning/
-├── Artificial Intelligence
-├── Machine Learning
-├── Deep Learning
-├── Software Engineering
-├── Algorithms
-└── Mathematics
-```
-
----
 
 ## `~/activity`
 
@@ -107,15 +93,19 @@ learning/
 
 ## `~/contact`
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/dark/contact.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/light/contact.svg">
+  <img src="./assets/dark/contact.svg" width="840" alt="Portfolio, LinkedIn and LeetCode">
+</picture>
+
 [`[ Portfolio ]`](https://rachitkaushik.engineer)
 [`[ LinkedIn ]`](https://linkedin.com/in/irachitkaushik)
 [`[ LeetCode ]`](https://leetcode.com/u/iRachitKaushik/)
 
----
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/dark/footer.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/light/footer.svg">
+  <img src="./assets/dark/footer.svg" width="840" alt="Building and learning. Create more than you consume.">
+</picture>
 
-*Create more than you consume.*
-
-```text
-● BUILDING & LEARNING
-rachit@engineering ~ ❯ █
-```
