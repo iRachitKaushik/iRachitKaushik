@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="300" height="180"
+     viewBox="0 0 300 180">
+  <rect x="1" y="1"
+        width="298" height="178"
+        rx="10" fill="#2E3440"
+        stroke="#4C566A"/>
+  <g font-family="SF Mono, Menlo, Consolas, monospace">
+    
+    <text x="16" y="25" font-size="12"
+          fill="#A3BE8C">❯ github --stats</text>
+
+    <text x="16" y="51" font-size="11"
+          fill="#D8DEE9">CONTRIBUTIONS · 1 YEAR</text>
+
+    <text x="16" y="88" font-size="30"
+          font-weight="600"
+          fill="#88C0D0">49</text>
+
+    <line x1="16" y1="103" x2="284" y2="103"
+          stroke="#4C566A"/>
+
+    <text x="16" y="126" font-size="11"
+          fill="#D8DEE9">PUBLIC REPOSITORIES</text>
+
+    <text x="16" y="163" font-size="30"
+          font-weight="600"
+          fill="#88C0D0">2</text>
+    
+  </g>
+</svg>

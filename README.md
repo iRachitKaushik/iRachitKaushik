@@ -100,16 +100,30 @@ learning/
 Status: Active development
 </pre>
 <!-- STATS_START -->
-<p>Currently building and learning.</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/dark/stats.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/light/stats.svg">
+  <img src="./assets/dark/stats.svg" width="300" alt="GitHub contribution and repository statistics">
+</picture>
 <!-- STATS_END -->
 </td>
 </tr>
 </table>
 
 <!-- HEATMAP_START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/dark/heatmap.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/light/heatmap.svg">
+  <img src="./assets/dark/heatmap.svg" width="100%" alt="GitHub contribution calendar for the last year">
+</picture>
 <!-- HEATMAP_END -->
 
 <!-- ACTIVITY_START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/dark/activity.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/light/activity.svg">
+  <img src="./assets/dark/activity.svg" width="100%" alt="Five recent public commits from SpendWise">
+</picture>
 <!-- ACTIVITY_END -->
 
 ---

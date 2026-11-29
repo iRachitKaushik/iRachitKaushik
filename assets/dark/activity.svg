@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="840" height="195"
+     viewBox="0 0 840 195">
+  <rect x="1" y="1"
+        width="838" height="193"
+        rx="10" fill="#2E3440"
+        stroke="#4C566A"/>
+  <g font-family="SF Mono, Menlo, Consolas, monospace">
+    <text x="20" y="28" font-size="13" fill="#A3BE8C">❯ git log --oneline -5</text>
+<text x="20" y="48" font-size="11" fill="#D8DEE9">SpendWise / public repository</text>
+<text x="20" y="76" font-size="12" fill="#88C0D0">c53a055</text>
+<text x="88" y="76" font-size="12" fill="#ECEFF4">Release SpendWise v1.1 - Smart Import, Wallets and Password Recovery</text>
+<text x="20" y="101" font-size="12" fill="#88C0D0">159ae02</text>
+<text x="88" y="101" font-size="12" fill="#ECEFF4">Release SpendWise v1.0 - UI redesign, branding and production readiness</text>
+<text x="20" y="126" font-size="12" fill="#88C0D0">6b637df</text>
+<text x="88" y="126" font-size="12" fill="#ECEFF4">Merge pull request #12 from iRachitKaushik/feature/multi-user-auth</text>
+<text x="20" y="151" font-size="12" fill="#88C0D0">9372b87</text>
+<text x="88" y="151" font-size="12" fill="#ECEFF4">Fix xlsx vulnerability and restore transaction import export</text>
+<text x="20" y="176" font-size="12" fill="#88C0D0">dd3516a</text>
+<text x="88" y="176" font-size="12" fill="#ECEFF4">Merge pull request #11 from iRachitKaushik/feature/multi-user-auth</text>
+  </g>
+</svg>
