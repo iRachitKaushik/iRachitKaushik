@@ -1,6 +1,7 @@
 from PIL import Image, ImageDraw
 from generate import ASSETS, THEMES, load_font
 
+SCALE = 2
 WIDTH = 840
 HEIGHT = 220
 
@@ -11,34 +12,41 @@ BOOT_LINES = [
     "[ OK ] System ready.",
 ]
 
-FONTS = {
-    "small": load_font(12),
-    "normal": load_font(15),
-    "medium": load_font(17),
-    "large": load_font(32),
-    "logo": load_font(30),
-}
+
+def coords(values):
+    return tuple(round(v * SCALE) for v in values)
 
 
+def text(draw, x, y, value, size, color, bold=False):
+    font = load_font(size * SCALE)
+    x *= SCALE
+    y *= SCALE
 
-def terminal_text(draw, position, text, *, font, fill):
-    x, y = position
-
-    for i, part in enumerate(text.split("❯")):
+    for i, part in enumerate(value.split("❯")):
         if i:
-            box = draw.textbbox((x, y), "M", font=font)
-            mid = (box[1] + box[3]) / 2
+            mid = y + size * SCALE * 0.55
 
             draw.line(
-                [(x + 1, mid - 4),
-                 (x + 5, mid),
-                 (x + 1, mid + 4)],
-                fill=fill,
-                width=2,
+                [
+                    (x + SCALE, mid - 4 * SCALE),
+                    (x + 5 * SCALE, mid),
+                    (x + SCALE, mid + 4 * SCALE),
+                ],
+                fill=color,
+                width=2 * SCALE,
             )
-            x += 9
 
-        draw.text((x, y), part, font=font, fill=fill)
+            x += 9 * SCALE
+
+        draw.text(
+            (x, y),
+            part,
+            font=font,
+            fill=color,
+            stroke_width=1 if bold else 0,
+            stroke_fill=color,
+        )
+
         x += draw.textlength(part, font=font)
 
 
@@ -46,50 +54,41 @@ def base_frame(theme):
     c = THEMES[theme]
 
     image = Image.new(
-        "RGB", (WIDTH, HEIGHT), c["background"]
+        "RGB",
+        (WIDTH * SCALE, HEIGHT * SCALE),
+        c["background"],
     )
+
     draw = ImageDraw.Draw(image)
 
     draw.rounded_rectangle(
-        (0, 0, WIDTH - 1, HEIGHT - 1),
-        radius=12,
+        coords((0, 0, 839, 219)),
+        radius=12 * SCALE,
         fill=c["background"],
         outline=c["border"],
+        width=SCALE,
     )
 
     draw.rounded_rectangle(
-        (1, 1, WIDTH - 2, 36),
-        radius=11,
+        coords((1, 1, 838, 36)),
+        radius=11 * SCALE,
         fill=c["surface"],
     )
 
     draw.rectangle(
-        (1, 18, WIDTH - 2, 36),
+        coords((1, 18, 838, 36)),
         fill=c["surface"],
     )
 
     draw.line(
-        (1, 36, WIDTH - 2, 36),
+        coords((1, 36, 838, 36)),
         fill=c["border"],
+        width=SCALE,
     )
 
-    draw.text(
-        (20, 12), "TERMINAL",
-        font=FONTS["small"],
-        fill=c["accent"],
-    )
-
-    draw.text(
-        (105, 12), "OUTPUT",
-        font=FONTS["small"],
-        fill=c["muted"],
-    )
-
-    draw.text(
-        (785, 12), "zsh",
-        font=FONTS["small"],
-        fill=c["muted"],
-    )
+    text(draw, 20, 11, "TERMINAL", 12, c["accent"])
+    text(draw, 105, 11, "OUTPUT", 12, c["muted"])
+    text(draw, 785, 11, "zsh", 12, c["muted"])
 
     return image, draw
 
@@ -98,29 +97,17 @@ def boot_frame(theme, lines):
     c = THEMES[theme]
     image, draw = base_frame(theme)
 
-    terminal_text(draw,
-        (26, 52),
+    text(
+        draw, 26, 52,
         "rachit@engineering ~ ❯ ./initialize",
-        font=FONTS["small"],
-        fill=c["success"],
+        13, c["success"],
     )
 
     for i, line in enumerate(lines):
         y = 85 + i * 26
 
-        draw.text(
-            (26, y),
-            line[:6],
-            font=FONTS["normal"],
-            fill=c["success"],
-        )
-
-        draw.text(
-            (95, y),
-            line[6:],
-            font=FONTS["normal"],
-            fill=c["text"],
-        )
+        text(draw, 26, y, line[:6], 15, c["success"])
+        text(draw, 95, y, line[6:], 15, c["text"])
 
     return image
 
@@ -129,33 +116,38 @@ def identity_frame(theme):
     c = THEMES[theme]
     image, draw = base_frame(theme)
 
-    content = [
-        (26, 52, "rachit@engineering ~ ❯ whoami",
-         "small", "success"),
+    text(
+        draw, 26, 52,
+        "rachit@engineering ~ ❯ whoami",
+        13, c["success"],
+    )
 
-        (26, 82, "Rachit Kaushik",
-         "large", "text"),
+    text(
+        draw, 26, 82,
+        "Rachit Kaushik",
+        32, c["text"], bold=True,
+    )
 
-        (26, 129, "Independent Developer",
-         "medium", "accent"),
+    text(
+        draw, 26, 129,
+        "Independent Developer",
+        17, c["accent"],
+    )
 
-        (26, 158, "Building toward intelligent systems.",
-         "normal", "muted"),
+    text(
+        draw, 26, 158,
+        "Building toward intelligent systems.",
+        15, c["muted"],
+    )
 
-        (26, 188, "❯ █",
-         "normal", "success"),
+    text(draw, 695, 84, "<rk/>", 30, c["arctic"], bold=True)
 
-        (695, 84, "<rk/>",
-         "logo", "arctic"),
-    ]
+    text(draw, 26, 188, "❯", 15, c["success"])
 
-    for x, y, text, font, color in content:
-        terminal_text(draw,
-            (x, y),
-            text,
-            font=FONTS[font],
-            fill=c[color],
-        )
+    draw.rectangle(
+        coords((44, 190, 52, 204)),
+        fill=c["success"],
+    )
 
     return image
 
@@ -177,7 +169,7 @@ def generate_animation(theme):
             add(
                 boot_frame(
                     theme,
-                    completed + [line[:length]]
+                    completed + [line[:length]],
                 ),
                 45,
             )
@@ -190,7 +182,6 @@ def generate_animation(theme):
 
     output = ASSETS / theme / "header.gif"
 
-    # Omitting the loop parameter prevents repetition.
     frames[0].save(
         output,
         save_all=True,
@@ -200,13 +191,13 @@ def generate_animation(theme):
         disposal=2,
     )
 
-    print(f"[OK] {theme} animation generated")
-    print(f"     Frames: {len(frames)}")
-    print(f"     Size: {output.stat().st_size / 1024:.1f} KB")
+    print(f"[OK] {theme} HD header generated")
+    print(f"     Resolution: {WIDTH*SCALE}x{HEIGHT*SCALE}")
+    print(f"     Size: {output.stat().st_size/1024:.1f} KB")
 
 
 if __name__ == "__main__":
     for theme in THEMES:
         generate_animation(theme)
 
-    print("\n[SUCCESS] Terminal animations generated.")
+    print("[SUCCESS] HD animations generated.")
