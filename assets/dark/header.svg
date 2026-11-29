@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="840" height="220"
+     viewBox="0 0 840 220">
+
+  <title>Rachit Kaushik - Independent Developer</title>
+
+  <rect x="1" y="1" width="838" height="218"
+        rx="12" fill="#2E3440"
+        stroke="#4C566A"/>
+
+  <path d="M13 1 H827 Q839 1 839 13
+           V36 H1 V13 Q1 1 13 1"
+        fill="#3B4252"/>
+
+  <g font-family="SF Mono, Menlo, Consolas, monospace">
+    <text x="20" y="23" font-size="12"
+          fill="#88C0D0">TERMINAL</text>
+
+    <text x="105" y="23" font-size="12"
+          fill="#D8DEE9">OUTPUT</text>
+
+    <text x="785" y="23" font-size="12"
+          fill="#D8DEE9">zsh</text>
+
+    <line x1="1" y1="36" x2="839" y2="36"
+          stroke="#4C566A"/>
+
+    <text x="26" y="65" font-size="13"
+          fill="#A3BE8C">
+      rachit@engineering ~ ❯ whoami
+    </text>
+
+    <text x="26" y="111" font-size="32"
+          font-weight="600" fill="#ECEFF4">
+      Rachit Kaushik
+    </text>
+
+    <text x="26" y="143" font-size="17"
+          fill="#88C0D0">
+      Independent Developer
+    </text>
+
+    <text x="26" y="173" font-size="15"
+          fill="#D8DEE9">
+      Building toward intelligent systems.
+    </text>
+
+    <text x="26" y="202" font-size="14"
+          fill="#A3BE8C">❯ █</text>
+
+    <text x="790" y="112" font-size="30"
+          text-anchor="end"
+          font-weight="600"
+          fill="#81A1C1">&lt;rk/&gt;</text>
+  </g>
+</svg>
