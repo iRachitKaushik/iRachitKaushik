@@ -121,7 +121,7 @@ Status: Active development
 <a href="https://rachitkaushik.engineer"><code>[ Portfolio ]</code></a>
 <a href="https://linkedin.com/in/irachitkaushik"><code>[ LinkedIn ]</code></a>
 
-<!-- LeetCode link pending verification -->
+<a href="https://leetcode.com/u/iRachitKaushik/"><code>[ LeetCode ]</code></a>
 
 ---
 

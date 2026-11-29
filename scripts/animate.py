@@ -20,6 +20,28 @@ FONTS = {
 }
 
 
+
+def terminal_text(draw, position, text, *, font, fill):
+    x, y = position
+
+    for i, part in enumerate(text.split("❯")):
+        if i:
+            box = draw.textbbox((x, y), "M", font=font)
+            mid = (box[1] + box[3]) / 2
+
+            draw.line(
+                [(x + 1, mid - 4),
+                 (x + 5, mid),
+                 (x + 1, mid + 4)],
+                fill=fill,
+                width=2,
+            )
+            x += 9
+
+        draw.text((x, y), part, font=font, fill=fill)
+        x += draw.textlength(part, font=font)
+
+
 def base_frame(theme):
     c = THEMES[theme]
 
@@ -76,7 +98,7 @@ def boot_frame(theme, lines):
     c = THEMES[theme]
     image, draw = base_frame(theme)
 
-    draw.text(
+    terminal_text(draw,
         (26, 52),
         "rachit@engineering ~ ❯ ./initialize",
         font=FONTS["small"],
@@ -128,7 +150,7 @@ def identity_frame(theme):
     ]
 
     for x, y, text, font, color in content:
-        draw.text(
+        terminal_text(draw,
             (x, y),
             text,
             font=FONTS[font],
