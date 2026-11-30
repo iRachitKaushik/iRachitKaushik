@@ -15,7 +15,7 @@
 
     <text x="16" y="88" font-size="30"
           font-weight="600"
-          fill="#88C0D0">51</text>
+          fill="#88C0D0">53</text>
 
     <line x1="16" y1="103" x2="284" y2="103"
           stroke="#4C566A"/>
